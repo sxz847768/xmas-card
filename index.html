@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdfaf4">
+<title>圣诞快乐 · Merry Christmas</title>
+<meta name="description" content="Merry Christmas 🎄">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎄 圣诞快乐">
+<meta property="og:description" content="Merry Christmas">
+<meta property="og:url" content="https://chairs-returning-equipped-funny.trycloudflare.com/">
+<meta property="og:image" content="https://chairs-returning-equipped-funny.trycloudflare.com/tree.png">
+<link rel="icon" href="icon.png" sizes="180x180">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background:
+      radial-gradient(125% 95% at 50% 16%, #fffefb 0%, #fdf9f2 40%, #f5efe4 78%, #efe7d8 100%);
+    background-attachment: fixed;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none; -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+
+  .stage {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: clamp(12px, 3vmin, 34px);
+    padding-bottom: clamp(84px, 15vmin, 112px);
+  }
+  .art {
+    display: block;
+    max-width: 100%; max-height: 100%;
+    width: auto; height: auto;
+    object-fit: contain;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0 26px 34px rgba(96, 78, 50, .10)) drop-shadow(0 6px 12px rgba(96, 78, 50, .05));
+    animation: appear 1.5s cubic-bezier(.2, .75, .25, 1) both;
+  }
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(10px) scale(.975); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ---------- play hint ---------- */
+  #hint {
+    position: fixed; left: 50%; bottom: max(26px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 12px 21px 12px 17px;
+    border: 0; border-radius: 999px;
+    background: rgba(38, 43, 49, .84);
+    color: #fff;
+    font: 500 15px/1 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    letter-spacing: .04em; white-space: nowrap; cursor: pointer;
+    box-shadow: 0 12px 30px rgba(40, 34, 24, .22), 0 2px 6px rgba(40, 34, 24, .10);
+    backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px);
+    transition: opacity .45s ease, transform .45s ease, box-shadow .3s ease;
+    animation: float 2.9s ease-in-out infinite;
+    z-index: 6;
+  }
+  #hint .bell {
+    font-size: 17px; line-height: 1; display: inline-block;
+    transform-origin: 50% 12%;
+    animation: swing 3.6s ease-in-out infinite;
+  }
+  #hint:hover { box-shadow: 0 16px 40px rgba(40, 34, 24, .28), 0 2px 6px rgba(40, 34, 24, .10); }
+  #hint:active { transform: translateX(-50%) scale(.965); }
+  #hint.hide { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(12px); }
+  @keyframes float { 0%, 100% { margin-bottom: 0; } 50% { margin-bottom: 5px; } }
+  @keyframes swing {
+    0%, 58%, 100% { transform: rotate(0); }
+    64% { transform: rotate(17deg); }
+    71% { transform: rotate(-15deg); }
+    78% { transform: rotate(10deg); }
+    85% { transform: rotate(-6deg); }
+    92% { transform: rotate(3deg); }
+  }
+
+  /* ---------- mute ---------- */
+  #mute {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    width: 40px; height: 40px;
+    border: 0; border-radius: 50%;
+    background: rgba(60, 52, 38, .07); color: #4a4438;
+    display: grid; place-items: center; cursor: pointer;
+    opacity: 0; pointer-events: none;
+    transition: opacity .5s ease, background .2s ease, transform .2s ease;
+    z-index: 5;
+  }
+  body.playing #mute { opacity: .7; pointer-events: auto; }
+  #mute:hover { background: rgba(60, 52, 38, .13); }
+  #mute:active { transform: scale(.94); }
+  #mute svg { width: 19px; height: 19px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .art, #hint, #hint .bell { animation: none !important; }
+    .art { opacity: 1 !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="stage">
+    <img class="art" src="tree.png" width="726" height="1200" alt="手绘圣诞树" draggable="false">
+  </div>
+
+  <button id="hint" type="button" aria-label="播放圣诞歌">
+    <span class="bell" aria-hidden="true">🔔</span><span id="hintText">轻触播放圣诞歌</span>
+  </button>
+
+  <button id="mute" type="button" aria-label="静音">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5 6.6 8.9H3.2v6.2h3.4L11 19V5Z"/>
+      <g class="wave">
+        <path d="M14.9 8.9a4.6 4.6 0 0 1 0 6.2"/>
+        <path d="M17.6 6.3a8.2 8.2 0 0 1 0 11.4"/>
+      </g>
+      <g class="cross" style="display:none">
+        <path d="M15.6 9.6l4.8 4.8M20.4 9.6l-4.8 4.8"/>
+      </g>
+    </svg>
+  </button>
+
+  <audio id="song" src="song.mp3" loop preload="auto" playsinline></audio>
+
+<script>
+(function () {
+  var audio = document.getElementById('song');
+  var hint = document.getElementById('hint');
+  var hintText = document.getElementById('hintText');
+  var mute = document.getElementById('mute');
+  var started = false;
+
+  function onPlaying() {
+    started = true;
+    document.body.classList.add('playing');
+    hint.classList.add('hide');
+  }
+
+  function tryPlay() {
+    if (started || audio.error) return Promise.resolve();
+    var p;
+    try { p = audio.play(); } catch (e) { return Promise.resolve(); }
+    if (p && typeof p.then === 'function') {
+      return p.then(onPlaying).catch(function () {});
+    }
+    return Promise.resolve();
+  }
+
+  audio.addEventListener('playing', onPlaying);
+  audio.addEventListener('canplaythrough', tryPlay);
+  audio.addEventListener('error', function () {
+    hintText.textContent = '音乐暂时加载不出来';
+  });
+
+  // 1) attempt autoplay right away (desktop browsers with media engagement,
+  //    some Android webviews and WeChat's bridge allow it)
+  tryPlay();
+
+  // 2) first gesture anywhere unlocks audio for every other browser
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { tryPlay(); }, { passive: true, capture: true });
+  });
+
+  // 3) WeChat in-app browser unlock
+  document.addEventListener('WeixinJSBridgeReady', function () {
+    try {
+      window.WeixinJSBridge.invoke('getNetworkType', {}, function () { tryPlay(); });
+    } catch (e) { tryPlay(); }
+  }, false);
+
+  // 4) retry when the page becomes visible again
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) tryPlay();
+  });
+
+  hint.addEventListener('click', function (e) {
+    e.stopPropagation();
+    tryPlay().then(function () { hint.classList.add('hide'); });
+  });
+
+  mute.addEventListener('click', function (e) {
+    e.stopPropagation();
+    audio.muted = !audio.muted;
+    mute.querySelector('.wave').style.display = audio.muted ? 'none' : '';
+    mute.querySelector('.cross').style.display = audio.muted ? '' : 'none';
+    mute.setAttribute('aria-label', audio.muted ? '取消静音' : '静音');
+  });
+
+  // keep it feeling like a printed card, not a document
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  document.addEventListener('contextmenu', function (e) {
+    if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>
